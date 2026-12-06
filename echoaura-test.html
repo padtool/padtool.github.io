@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EchoAura — Zatvoreni test | PAD Digital</title>
+<style>
+:root {color-scheme:light; font-family:system-ui,Arial,sans-serif; color:#172d34; background:#fff; line-height:1.6}
+body {max-width:48rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 4rem}
+header,section+section {border-top:2px solid #13746c;padding-top:1rem}
+nav {display:flex;gap:1.2rem;flex-wrap:wrap}
+section {margin-top:2rem;scroll-margin-top:1rem}
+h1,h2 {line-height:1.2;text-wrap:balance} h1 {margin-bottom:.3rem;font-size:clamp(1.8rem,5vw,2.6rem)}
+h2 {font-size:1.15rem;margin:0 0 .3rem}
+p {margin:.4rem 0 1rem} .meta {color:#475762;font-size:.95rem}
+a {color:#075e66;text-underline-offset:.18em} a:focus-visible,button:focus-visible {outline:3px solid #b05f00;outline-offset:3px}
+ol.steps {list-style:none;padding:0;margin:1.2rem 0}
+ol.steps li {border:1px solid #cfe3e0;border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem;background:#f6fbfa}
+.go {display:block;width:100%;box-sizing:border-box;text-align:center;padding:.8rem 1rem;border-radius:10px;border:0;
+  font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:#13746c;color:#fff;margin-top:.5rem}
+.go:disabled {background:#8aa9a5;cursor:default}
+.state {margin:.7rem 0 0;font-size:.95rem;min-height:1.2em} .state.bad {color:#a3330b}
+.note {font-size:.95rem;color:#475762}
+</style></head><body>
+<header><strong>PAD Digital · EchoAura: Sound to Art</strong><nav aria-label="Language"><a href="#sr" lang="sr-Latn">Srpski</a><a href="#en" lang="en">English</a></nav></header><main>
+
+<section id="sr" lang="sr-Latn"><h1>EchoAura — zatvoreni test</h1>
+<p class="meta">Android aplikacija <code>art.echoaura</code> · radi bez interneta, bez reklama</p>
+<p>Uradi ova tri koraka redom, na Android telefonu, sa istim Google nalogom koji koristiš u Play prodavnici.</p>
+<ol class="steps">
+<li><h2>1. Učlani se u grupu testera</h2>
+<p>Otvori grupu i dodirni <em>Join group</em> (Pridruži se grupi).</p>
+<a class="go" href="https://groups.google.com/g/echoaura-testers" target="_blank" rel="noopener">Otvori Google grupu</a></li>
+<li><h2>2. Prijavi se za test</h2>
+<p>Otvori stranicu testa i dodirni <em>Become a tester</em> (Postani tester).</p>
+<a class="go" href="https://play.google.com/apps/testing/art.echoaura" target="_blank" rel="noopener">Prijavi se za test</a></li>
+<li><h2>3. Preuzmi aplikaciju besplatno</h2>
+<p>Dugme ti daje jednokratni kôd i otvara Google Play. Potvrdi <em>Redeem</em>, pa <em>Install</em>. Inače se aplikacija plaća u Play prodavnici.</p>
+<button class="go" type="button" data-claim="sr">Uzmi svoj besplatni link</button>
+<p class="state" data-state="sr" role="status" aria-live="polite"></p></li>
+</ol>
+<p class="note">Molimo te da aplikaciju ne brišeš narednih <strong>14 dana</strong> i da je povremeno otvoriš na minut-dva.
+Utisci i pitanja: <a href="mailto:toolpaddigital@gmail.com">toolpaddigital@gmail.com</a> ·
+<a href="echoaura-privacy.html#sr">Politika privatnosti</a> · <a href="echoaura-terms.html#sr">Uslovi korišćenja</a></p>
+</section>
+
+<section id="en" lang="en"><h1>EchoAura — closed test</h1>
+<p class="meta">Android app <code>art.echoaura</code> · works offline, no ads</p>
+<p>Do these three steps in order, on an Android phone, with the same Google account you use in the Play Store.</p>
+<ol class="steps">
+<li><h2>1. Join the testers group</h2>
+<p>Open the group and tap <em>Join group</em>.</p>
+<a class="go" href="https://groups.google.com/g/echoaura-testers" target="_blank" rel="noopener">Open the Google group</a></li>
+<li><h2>2. Sign up for the test</h2>
+<p>Open the test page and tap <em>Become a tester</em>.</p>
+<a class="go" href="https://play.google.com/apps/testing/art.echoaura" target="_blank" rel="noopener">Sign up for the test</a></li>
+<li><h2>3. Get the app for free</h2>
+<p>The button gives you a one-time code and opens Google Play. Confirm <em>Redeem</em>, then <em>Install</em>. Otherwise the app is paid in the Play Store.</p>
+<button class="go" type="button" data-claim="en">Get your free link</button>
+<p class="state" data-state="en" role="status" aria-live="polite"></p></li>
+</ol>
+<p class="note">Please keep the app for the next <strong>14 days</strong> and open it now and then for a minute or two.
+Feedback and questions: <a href="mailto:toolpaddigital@gmail.com">toolpaddigital@gmail.com</a> ·
+<a href="echoaura-privacy.html#en">Privacy policy</a> · <a href="echoaura-terms.html#en">Terms of use</a></p>
+</section>
+</main>
+<script>
+// Button 3 asks the Google Apps Script web app (Code.gs) for one free code. Only a real press sends the request,
+// so link previews and crawlers that open this page use nothing. The link a browser got is kept in that browser,
+// so pressing again opens the same link instead of using a second code.
+const CLAIM_URL = 'OVDE_NALEPI_SCRIPT_URL';
+const SAVED = 'echoaura-redeem-url';
+const CLIENT = 'echoaura-client-id';
+const REDEEM = /^https:\/\/play\.google\.com\/redeem\?code=[A-Z0-9]+$/;
+const TEXT = {
+  sr: {asking: 'Tražim slobodan kôd…', opening: 'Otvaram Google Play. Ako se ne otvori, dodirni dugme ponovo.',
+    again: 'Ovo je tvoj link od ranije. Otvaram Google Play…', open: 'Otvori svoj link ponovo',
+    not_yet: 'Trenutno nema slobodnog koda. Sledeći se otvaraju ', none_left: 'Svi besplatni kodovi su podeljeni. Piši nam na toolpaddigital@gmail.com.',
+    slow_down: 'Mnogo prijava odjednom. Pokušaj ponovo za nekoliko minuta.', busy: 'Server je zauzet. Pokušaj ponovo za trenutak.',
+    error: 'Veza nije uspela. Proveri internet i pokušaj ponovo.', setup: 'Stranica još nije povezana. Pokušaj kasnije.'},
+  en: {asking: 'Looking for a free code…', opening: 'Opening Google Play. If it does not open, tap the button again.',
+    again: 'This is your link from before. Opening Google Play…', open: 'Open your link again',
+    not_yet: 'No free code right now. The next ones open ', none_left: 'All free codes are given out. Write to toolpaddigital@gmail.com.',
+    slow_down: 'Many sign-ups at once. Try again in a few minutes.', busy: 'The server is busy. Try again in a moment.',
+    error: 'The connection failed. Check the internet and try again.', setup: 'This page is not connected yet. Try again later.'}
+};
+function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } return null; }
+function clientId() {
+  let id = store(CLIENT);
+  if (!id) {
+    const b = new Uint8Array(16); crypto.getRandomValues(b);
+    id = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+    store(CLIENT, id);
+  }
+  return id;
+}
+// "7. decembra 2026. u 09:34 (po vremenu u Srbiji)" / "7 December 2026 at 09:34 (Serbian time)".
+function when(lang, date) {
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Belgrade', day: 'numeric', month: 'numeric', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(date).forEach(x => { p[x.type] = x.value; });
+  const time = p.hour + ':' + p.minute;
+  if (lang === 'sr') {
+    const months = ['januara', 'februara', 'marta', 'aprila', 'maja', 'juna', 'jula', 'avgusta', 'septembra', 'oktobra', 'novembra', 'decembra'];
+    return Number(p.day) + '. ' + months[p.month - 1] + ' ' + p.year + '. u ' + time + ' (po vremenu u Srbiji).';
+  }
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return Number(p.day) + ' ' + months[p.month - 1] + ' ' + p.year + ' at ' + time + ' (Serbian time).';
+}
+function say(lang, text, bad) { const s = document.querySelector('[data-state="' + lang + '"]'); s.textContent = text; s.classList.toggle('bad', !!bad); }
+function go(lang, url, again) {
+  say(lang, TEXT[lang][again ? 'again' : 'opening']);
+  document.querySelectorAll('[data-claim]').forEach(b => { b.textContent = TEXT[b.dataset.claim].open; });
+  location.href = url;
+}
+async function claim(lang, button) {
+  const saved = store(SAVED);
+  if (saved && REDEEM.test(saved)) { go(lang, saved, true); return; }
+  if (CLAIM_URL.indexOf('https://script.google.com/') !== 0) { say(lang, TEXT[lang].setup, true); return; }
+  button.disabled = true; say(lang, TEXT[lang].asking);
+  try {
+    // A plain-text body keeps this a "simple" request (no CORS preflight), which Apps Script answers.
+    const reply = await fetch(CLAIM_URL, {method: 'POST', body: JSON.stringify({claim: 1, client: clientId()})});
+    const d = await reply.json();
+    if (d.ok && REDEEM.test(d.redeemUrl)) { store(SAVED, d.redeemUrl); go(lang, d.redeemUrl, !!d.again); return; }
+    if (d.reason === 'not_yet' && d.next) {
+      say(lang, TEXT[lang].not_yet + when(lang, new Date(d.next)), true);
+    } else say(lang, TEXT[lang][d.reason] || TEXT[lang].error, true);
+  } catch (e) {
+    say(lang, TEXT[lang].error, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+document.querySelectorAll('[data-claim]').forEach(b => b.addEventListener('click', () => claim(b.dataset.claim, b)));
+if (REDEEM.test(store(SAVED) || '')) document.querySelectorAll('[data-claim]').forEach(b => { b.textContent = TEXT[b.dataset.claim].open; });
+</script>
+</body></html>
