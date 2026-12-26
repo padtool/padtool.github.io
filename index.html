@@ -19,9 +19,25 @@
         .highlight { background-color: #1f242c; padding: 15px; border-left: 4px solid #f0883e; border-radius: 4px; margin: 20px 0; }
         .contact-info { margin-top: 40px; padding-top: 20px; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.9rem; }
         .contact-info a { color: #58a6ff; text-decoration: none; }
+        .btn-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; font-size: 1.05rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 6px 20px rgba(46, 160, 67, 0.35); }
+        .btn:focus-visible { outline: 3px solid #58a6ff; outline-offset: 3px; }
+        .promo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background-color: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 18px; margin-bottom: 30px; }
+        .promo img { width: 56px; height: 56px; border-radius: 12px; flex: none; }
+        .promo-text { flex: 1 1 220px; line-height: 1.4; }
+        .promo-text strong { display: block; color: #ffffff; font-size: 1.1rem; }
+        .echo-art { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #30363d; margin: 16px 0 20px; }
+        .note { color: #8b949e; font-size: 0.9rem; }
+        @media (max-width: 560px) { .promo .btn-play, #echoaura .btn-play { width: 100%; box-sizing: border-box; } }
     </style>
 </head>
 <body>
+
+    <!-- ECHOAURA NA GOOGLE PLAY -->
+    <div class="promo">
+        <img src="echoaura-icon.png" alt="" width="56" height="56">
+        <div class="promo-text"><strong>EchoAura: Sound to Art</strong>Now on Google Play. Turn sound and touch into live visual art.</div>
+        <a href="https://play.google.com/store/apps/details?id=art.echoaura" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+    </div>
 
     <h1>PAD Digital Tools</h1>
     <div class="brand-sub">AutoReport Max Pro - Enterprise Document Pipeline</div>
@@ -48,13 +64,21 @@
         One-time purchase. Lifetime License bound to your Windows machine hardware. All sales on downloadable digital software are strictly final.
     </div>
 
-    <section aria-labelledby="echoaura-heading">
+    <section id="echoaura" aria-labelledby="echoaura-heading">
         <h2 id="echoaura-heading">EchoAura: Sound to Art for Android</h2>
-        <p>See how sound and touch become visuals in EchoAura. We’re inviting Android users to a 30-day closed test with free access through a personal code. Share brief, honest feedback by email; a public rating is not required.</p>
+        <img class="echo-art" src="echoaura-feature.jpg" alt="EchoAura: glowing violet and turquoise light patterns" width="1024" height="500">
+        <p>Turn music, sound and touch into live visual art. Play a song, let your phone listen to the room or draw with your finger, and the screen answers with moving light and color. Save your favorite moment as a PNG image or a 15-second MP4 clip with sound.</p>
+        <ul>
+            <li><strong>Art that moves with you:</strong> Rings and Plasma flow with sound and touch, while Listen follows your music and the sounds around you.</li>
+            <li><strong>Draw and play:</strong> Paint over the moving light and play notes tuned to 432 Hz with your fingers.</li>
+            <li><strong>100% offline:</strong> Once installed, it works without an internet connection. No account, no sign-in.</li>
+            <li><strong>Private by design:</strong> No tracking and no data collection. Sound is processed on your phone.</li>
+            <li><strong>Buy once, enjoy it all:</strong> No ads, no subscriptions and no in-app purchases.</li>
+        </ul>
         <div class="btn-container">
-            <a href="https://www.tiktok.com/@toolpaddigital/video/7716398481178561813" class="btn btn-secondary" target="_blank" rel="noopener">Watch the 20-second demo</a>
-            <a href="echoaura-test.html#en" class="btn">Join the 30-day Android test</a>
+            <a href="https://play.google.com/store/apps/details?id=art.echoaura" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
         </div>
+        <p class="note">Price and availability depend on your country and are shown on Google Play. Google Play is a trademark of Google LLC.</p>
     </section>
 
     <!-- KONTAKT ZA PODRŠKU I KLIJENTE -->
