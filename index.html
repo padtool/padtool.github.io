@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAD Digital Tools - Enterprise Document Pipeline</title>
+    <title>PAD Digital – EchoAura for Android &amp; Desktop Tools</title>
+    <meta name="description" content="Discover EchoAura, an offline Android app that turns music and touch into visual art. Draw, play five instruments and create short videos with sound.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://padtool.github.io/">
+    <meta property="og:title" content="EchoAura: Sound to Art for Android | PAD Digital">
+    <meta property="og:description" content="Discover EchoAura, an offline Android app that turns music and touch into visual art. Draw, play five instruments and create short videos with sound.">
+    <meta property="og:image" content="https://padtool.github.io/echoaura-feature.jpg">
+    <meta property="og:image:alt" content="EchoAura: glowing violet and turquoise light patterns">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #0d1117; color: #c9d1d9; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
         h1 { color: #58a6ff; border-bottom: 1px solid #21262d; padding-bottom: 10px; font-size: 2.5rem; margin-bottom: 5px; }
@@ -27,6 +36,12 @@
         .promo-text strong { display: block; color: #ffffff; font-size: 1.1rem; }
         .echo-art { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #30363d; margin: 16px 0 20px; }
         .note { color: #8b949e; font-size: 0.9rem; }
+        .demo-link { display: inline-flex; align-items: center; gap: 9px; justify-content: center; box-sizing: border-box; min-height: 50px; padding: 12px 15px; border-radius: 7px; font-size: 1rem; font-weight: 700; color: #191128; text-decoration: none; background: linear-gradient(115deg,#b1edff,#d5baff); }
+        .demo-link:hover { background: #e1d4ff; }
+        .demo-link:focus-visible { outline: 3px solid #a7edff; outline-offset: 4px; }
+        .promo-actions { display: flex; align-items: stretch; flex: 1 1 auto; gap: 12px; flex-wrap: wrap; }
+        .promo-actions a { flex: 1 1 auto; padding: 12px 14px; font-size: 1rem; }
+        @media (max-width: 560px) { .promo-actions, .promo-actions a { width: 100%; } .promo-text { flex-basis: 150px; } .promo { gap: 12px; } }
         @media (max-width: 560px) { .promo .btn-play, #echoaura .btn-play { width: 100%; box-sizing: border-box; } }
         .profiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px 0 28px; }
         .profiles a { display: inline-flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #30363d; border-radius: 8px; background: #161b22; color: #e6edf3; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
@@ -41,8 +56,11 @@
     <!-- ECHOAURA NA GOOGLE PLAY -->
     <div class="promo">
         <img src="echoaura-icon.png" alt="" width="56" height="56">
-        <div class="promo-text"><strong>EchoAura: Sound to Art</strong>Now on Google Play. Turn sound and touch into live visual art.</div>
-        <a href="https://play.google.com/store/apps/details?id=art.echoaura" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+        <div class="promo-text"><strong>EchoAura: Sound to Art</strong>Draw and play music on Android.</div>
+        <div class="promo-actions">
+            <a class="demo-link" href="echoaura.html"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 18 10 4 18Z" fill="currentColor"/></svg>Try 3 sounds</a>
+            <a href="https://play.google.com/store/apps/details?id=art.echoaura&amp;referrer=utm_source%3Dpad_digital%26utm_medium%3Dreferral%26utm_campaign%3Dechoaura_launch_en" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+        </div>
     </div>
 
     <nav class="profiles" id="profiles" aria-label="PAD Digital profiles">
@@ -61,7 +79,7 @@
     <!-- PRODAJNE PLATFORME I LINKOVI -->
     <div class="btn-container">
         <a href="https://toolpad.gumroad.com/l/yvsonr" class="btn" target="_blank">🛒 Buy Lifetime License on Gumroad</a>
-        <a href="https://github.com" class="btn btn-secondary" target="_blank">💻 View GitHub Repository</a>
+        <a href="https://github.com/padtool/AutoReport-CLI" class="btn btn-secondary" target="_blank">💻 View GitHub Repository</a>
     </div>
 
     <h2>🚀 Key Enterprise Features:</h2>
@@ -83,14 +101,14 @@
         <img class="echo-art" src="echoaura-feature.jpg" alt="EchoAura: glowing violet and turquoise light patterns" width="1024" height="500">
         <p>Turn music, sound and touch into live visual art. Play a song, let your phone listen to the room or draw with your finger, and the screen answers with moving light and color. Save your favorite moment as a PNG image or a 15-second MP4 clip with sound.</p>
         <ul>
-            <li><strong>Art that moves with you:</strong> Rings and Plasma flow with sound and touch, while Listen follows your music and the sounds around you.</li>
-            <li><strong>Draw and play:</strong> Paint over the moving light and play notes tuned to 432 Hz with your fingers.</li>
+            <li><strong>Art that moves with you:</strong> Rings and Plasma flow with sound and touch, while Listen follows your music and the sounds around you. On compatible devices, trace patterns in Living Sand.</li>
+            <li><strong>Draw and play:</strong> Draw with your fingertips and play a note with every stroke. Choose Handpan, Guitar, Drums, Piano or Violin and adjust the touch volume.</li>
             <li><strong>100% offline:</strong> Once installed, it works without an internet connection. No account, no sign-in.</li>
             <li><strong>Private by design:</strong> No tracking and no data collection. Sound is processed on your phone.</li>
             <li><strong>Buy once, enjoy it all:</strong> No ads, no subscriptions and no in-app purchases.</li>
         </ul>
         <div class="btn-container">
-            <a href="https://play.google.com/store/apps/details?id=art.echoaura" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+            <a href="https://play.google.com/store/apps/details?id=art.echoaura&amp;referrer=utm_source%3Dpad_digital%26utm_medium%3Dreferral%26utm_campaign%3Dechoaura_launch_en" class="btn btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
         </div>
         <p class="note">Price and availability depend on your country and are shown on Google Play. Google Play is a trademark of Google LLC.</p>
     </section>

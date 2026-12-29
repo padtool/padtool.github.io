@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EchoAura for Android – Draw with Sound | PAD Digital</title>
+  <meta name="description" content="Hear Handpan, Guitar and Piano recorded in EchoAura. Draw with sound, explore four visual modes and export art on Android. Offline, with no ads.">
+  <meta name="theme-color" content="#0a0b13">
+  <link rel="icon" href="echoaura-icon.png">
+  <link rel="canonical" href="https://padtool.github.io/echoaura.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://padtool.github.io/echoaura.html">
+  <meta property="og:title" content="EchoAura for Android – Draw with sound">
+  <meta property="og:description" content="Tap to hear three instruments recorded in EchoAura and see what happens when each stroke plays a note.">
+  <meta property="og:image" content="https://padtool.github.io/echoaura-feature.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="EchoAura: Sound to Art in violet and turquoise light">
+  <style>
+    :root{color-scheme:dark;--ink:#f7f6fc;--muted:#b9b7cc;--line:#ffffff22;--sky:#98e9fd;--rose:#feaecb;--lilac:#c4affe}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:18px}
+    body{margin:0;background:#0a0b13;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer;font:inherit}
+    a{text-underline-offset:4px}
+    :focus-visible{outline:3px solid var(--sky);outline-offset:5px}
+    .wrap{width:min(1100px,90%);margin-inline:auto}
+    header,.wordmark,.nav,.play,.hint,.meta,footer,.end,.badges{display:flex;align-items:center}
+    header,footer,.end{justify-content:space-between;gap:16px}
+    header{min-height:88px;border-bottom:1px solid var(--line)}
+    .wordmark{font:500 27px/1 Georgia,serif;letter-spacing:-.9px;gap:10px;text-decoration:none}
+    .wordmark img{width:42px;height:42px;border-radius:12px}
+    .nav{gap:26px;font-size:14px}
+    .nav>a:not(.play){text-decoration:none;color:var(--muted)}
+    .nav>a:hover,footer a:hover{color:white}
+    .play{display:inline-flex;justify-content:center;gap:10px;font-size:15px;font-weight:650;text-decoration:none;border-radius:30px;background:#f3efff;color:#131322;padding:12px 21px;line-height:1.4;white-space:nowrap}
+    .play:hover{background:var(--sky);color:#0a0b13}
+    h1,h2,h3,p,figure{margin:0}
+    main{overflow:hidden}
+    .hero{display:grid;grid-template-columns:1.07fr .93fr;grid-template-areas:"title art" "samples art";align-items:center;gap:26px 5%;padding:clamp(38px,5vw,56px) 0}
+    .intro{grid-area:title;align-self:end}
+    .eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--lilac);display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:"";display:block;height:1px;width:28px;background:currentColor}
+    h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.06;letter-spacing:-.055em;text-wrap:balance}
+    h1{font-size:clamp(46px,5.9vw,72px);margin:16px 0 18px}
+    h1 em,h2 em{color:var(--lilac)}
+    .lede{font-size:clamp(17px,1.55vw,20px);line-height:1.5;max-width:43ch;color:#d0cede}
+    .samples{position:relative;z-index:1;grid-area:samples;align-self:start;max-width:515px;min-width:0}
+    .hint{font-size:14px;gap:9px;color:#dfddea;margin-bottom:13px}
+    .tracks{display:grid;gap:10px}
+    .track{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;width:100%;grid-template-columns:38px minmax(68px,1fr) 46% 48px;gap:14px;background:#171823;border:1px solid var(--line);padding:13px 18px;border-radius:16px;text-align:left;transition:border-color .18s}
+    .track:nth-child(1){--tone:var(--sky)}
+    .track:nth-child(2){--tone:var(--rose)}
+    .track:nth-child(3){--tone:var(--lilac)}
+    .track::before{position:absolute;inset:0;z-index:-1;content:"";background:var(--tone);opacity:.13;transform-origin:left;transform:scaleX(var(--played,0))}
+    .track:hover,.track.active{border-color:var(--tone)}
+    .disc{width:38px;aspect-ratio:1;display:grid;place-items:center;color:#15131f;background:var(--tone);border-radius:50%}
+    .disc svg{width:18px;height:18px;fill:currentColor}
+    .track.active .triangle,.track:not(.active) .stop{display:none}
+    .wave{display:block;width:100%;height:32px;color:var(--tone)}
+    .track b{font-size:17px;font-weight:600}
+    .duration{font:13px/1.3 ui-monospace,Consolas,monospace;text-align:right;color:var(--muted)}
+    .meta{gap:8px;color:var(--muted);font-size:13px;margin-top:14px}
+    .meta:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);flex:none}
+    .visual{grid-area:art;position:relative;display:grid;place-items:center;isolation:isolate;align-self:center;min-width:0}
+    .visual::before,.visual::after{position:absolute;content:"";pointer-events:none;z-index:-1}
+    .visual::before{width:160%;aspect-ratio:1;background:radial-gradient(ellipse at 39% 36%,#8352f953,transparent 44%),radial-gradient(ellipse at 62% 60%,#e1467840,transparent 47%),radial-gradient(ellipse at 51% 63%,#3874bd44,transparent 57%);filter:blur(22px)}
+    .visual::after{width:108%;aspect-ratio:1;border:1px solid #cab3ff33;box-shadow:0 0 0 41px #bca0ff04,0 0 0 42px #cab3ff14,0 0 0 84px #bca0ff03,0 0 0 85px #cab3ff0d;border-radius:50%}
+    .screen{width:min(74%,304px);position:relative;aspect-ratio:9/16;border-radius:12% / 6.75%;background:#080810;overflow:hidden;box-shadow:0 0 0 6px #0a0911,0 0 0 7px #aea7bf80,0 32px 46px #0008}
+    .screen>*{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+    .screen video{visibility:hidden;pointer-events:none}
+    .screen video.playing{visibility:visible}
+    .badges{justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;border-block:1px solid var(--line)}
+    .badges span{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:#e2dfef}
+    .badges svg{width:20px;height:20px;stroke:var(--sky);fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .section{padding:70px 0 62px}
+    h2{font-size:clamp(37px,4.8vw,62px);margin:12px 0 18px}
+    .facts{color:var(--muted);max-width:66ch}
+    .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0 20px}
+    .shot{display:block;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:black;aspect-ratio:4/5}
+    .shot img{display:block;width:100%;height:100%;object-fit:cover}
+    .wide img{object-fit:contain}
+    .expand{position:absolute;right:12px;bottom:12px;border:1px solid #ffffff3b;border-radius:50%;display:grid;place-items:center;width:35px;height:35px;background:#0a0b13b8}
+    .expand svg{width:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+    .shot:hover{border-color:var(--sky)}
+    h3{font-size:19px;margin:13px 0 4px;font-weight:600}
+    figcaption p{font-size:15px;color:var(--muted)}
+    .end{border-top:1px solid var(--line);padding:40px 0;flex-wrap:wrap}
+    .end p{color:var(--muted);font-size:15px}
+    .end b{font-size:21px;font-weight:600;display:block;color:var(--ink);margin-bottom:3px}
+    footer{border-top:1px solid var(--line);flex-wrap:wrap;padding:24px 0 42px;font-size:14px;color:var(--muted)}
+    footer div{display:flex;gap:20px}
+    dialog{background:#11121e;border:1px solid var(--line);padding:0;border-radius:16px;color:var(--ink);max-width:94vw;max-height:94dvh}
+    dialog::backdrop{background:#04050ade}
+    dialog img{display:block;object-fit:contain;max-width:93vw;max-height:79vh;max-height:79dvh}
+    dialog form{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:9px 12px}
+    dialog button{background:#302941;color:#fff;border:1px solid var(--line);border-radius:24px;padding:8px 16px}
+    @media(max-width:950px){
+      .track{gap:9px;grid-template-columns:34px 1fr 40% 45px;padding:12px}
+      .disc{width:34px}.screen{width:80%}.hero{gap:22px 4%}
+      .gallery{gap:15px}.badges{display:grid;grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:760px){
+      header{min-height:70px}.nav>a:not(.play){display:none}.play{padding:11px 14px;font-size:14px}
+      .wordmark{font-size:23px;gap:7px}.wordmark img{width:34px;height:34px}
+      .hero{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-areas:"title title" "samples art";gap:24px 5%;padding:36px 0}
+      .intro{max-width:560px}.samples{align-self:center}
+      h1{font-size:clamp(44px,10.8vw,68px);margin:10px 0 12px}
+      .eyebrow{font-size:11px}.lede{font-size:17px}
+      .track{grid-template-columns:34px 1fr;gap:4px 10px;padding:10px 13px;border-radius:13px}
+      .track b{font-size:16px}.track .duration{display:none}
+      .wave{height:24px;grid-column:1/-1}
+      .hint,.meta{line-height:1.35;font-size:13px;margin-block:8px}
+      .hint svg,.meta:before{display:none}
+      .screen{width:91%;max-width:203px;box-shadow:0 0 0 4px #0a0911,0 0 0 5px #aea7bf80,0 18px 40px #000a}
+      .section{padding:42px 0 28px}.gallery{grid-template-columns:1fr 1fr;gap:20px 13px;margin-top:24px}
+      .badges{gap:16px 10px}.badges span{font-size:14px;line-height:1.35}.badges svg{flex:none;width:17px}
+      figcaption p,.facts{font-size:14px}.end{padding:28px 0}.end b{font-size:19px}
+    }
+    @media(max-width:480px){
+      .hero{gap:15px 4%;padding:24px 0}
+      .hint,.meta{font-size:12px}.track{gap:4px 7px;padding:9px 10px;grid-template-columns:28px 1fr}
+      .tracks{gap:7px}.track b{font-size:15px}.disc{width:28px}.disc svg{width:15px}.wave{height:18px}
+      .nav .play{font-size:13px;gap:6px}.badges span{font-size:13px;gap:7px}.wordmark{font-size:21px}
+      .wordmark img{width:31px;height:31px}.lede{font-size:16px}.expand{width:29px;height:29px;bottom:8px;right:8px}
+    }
+    @media(max-width:355px){
+      header{gap:6px}.nav .play{padding-inline:10px;font-size:12px}.wordmark{font-size:19px}
+      .track b{font-size:14px}.badges span{font-size:12px}.track{padding-inline:7px}
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="wordmark" href="./" aria-label="EchoAura, back to PAD Digital"><img src="echoaura-icon.png" width="42" height="42" alt="">EchoAura</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sounds">Try the sounds</a>
+      <a href="#modes">Explore modes</a>
+      <a class="play" href="https://play.google.com/store/apps/details?id=art.echoaura&amp;referrer=utm_source%3Dpad_digital%26utm_medium%3Dreferral%26utm_campaign%3D122_demo_en"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="sounds" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">Sound to art &nbsp; / &nbsp; Android</p>
+        <h1 id="title">Draw with <em>sound.</em></h1>
+        <p class="lede">Every stroke plays a note. Draw with your finger and watch the light follow your touch.</p>
+      </div>
+      <div class="samples">
+        <p class="hint"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>Tap an instrument to hear it.</p>
+        <div class="tracks" role="group" aria-label="Instrument samples">
+            <button class="track" type="button" data-instrument="Handpan" aria-label="Play Handpan sample" aria-pressed="false">
+              <span class="disc"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="triangle" d="M5 2.3 18 10 5 17.7Z"/><rect class="stop" x="4" y="4" width="12" height="12" rx="2"/></svg></span>
+              <b>Handpan</b>
+              <svg class="wave" viewBox="0 0 230 38" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M2 18v2M7 18v2M12 18v2M17 13v12M22 4v30M27 5v28M32 6v26M37 7v24M42 8v22M47 9v20M52 10v18M57 11v16M62 11v16M67 8v22M72 2v34M77 3v32M82 4v30M87 6v26M92 7v24M97 7v24M102 8v22M107 9v20M112 10v18M117 8v22M122 4v30M127 6v26M132 7v24M137 8v22M142 9v20M147 10v18M152 10v18M157 11v16M162 11v16M167 12v14M172 12v14M177 13v12M182 13v12M187 14v10M192 14v10M197 15v8M202 15v8M207 15v8M212 15v8M217 16v6M222 16v6M227 17v4"/></svg>
+              <span class="duration">1.88 s</span>
+            </button>
+            <button class="track" type="button" data-instrument="Guitar" aria-label="Play Guitar sample" aria-pressed="false">
+              <span class="disc"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="triangle" d="M5 2.3 18 10 5 17.7Z"/><rect class="stop" x="4" y="4" width="12" height="12" rx="2"/></svg></span>
+              <b>Guitar</b>
+              <svg class="wave" viewBox="0 0 230 38" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M2 17v4M7 17v4M12 12v14M17 5v28M22 7v24M27 8v22M32 8v22M37 9v20M42 10v18M47 10v18M52 11v16M57 11v16M62 8v22M67 3v32M72 7v24M77 8v22M82 8v22M87 9v20M92 10v18M97 10v18M102 11v16M107 11v16M112 4v30M117 2v34M122 4v30M127 5v28M132 6v26M137 8v22M142 9v20M147 9v20M152 10v18M157 10v18M162 10v18M167 10v18M172 10v18M177 10v18M182 11v16M187 11v16M192 11v16M197 12v14M202 11v16M207 12v14M212 12v14M217 13v12M222 16v6M227 18v2"/></svg>
+              <span class="duration">1.88 s</span>
+            </button>
+            <button class="track" type="button" data-instrument="Piano" aria-label="Play Piano sample" aria-pressed="false">
+              <span class="disc"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="triangle" d="M5 2.3 18 10 5 17.7Z"/><rect class="stop" x="4" y="4" width="12" height="12" rx="2"/></svg></span>
+              <b>Piano</b>
+              <svg class="wave" viewBox="0 0 230 38" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M2 18v2M7 18v2M12 18v2M17 13v12M22 2v34M27 3v32M32 4v30M37 6v26M42 7v24M47 8v22M52 10v18M57 12v14M62 14v10M67 15v8M72 17v4M77 10v18M82 4v30M87 4v30M92 4v30M97 5v28M102 6v26M107 8v22M112 10v18M117 11v16M122 13v12M127 14v10M132 15v8M137 17v4M142 5v28M147 4v30M152 4v30M157 4v30M162 5v28M167 7v24M172 9v20M177 10v18M182 12v14M187 14v10M192 15v8M197 16v6M202 18v2M207 18v2M212 18v2M217 18v2M222 18v2M227 18v2"/></svg>
+              <span class="duration">1.49 s</span>
+            </button>
+        </div>
+        <p class="meta" role="status" id="feedback">Recorded in EchoAura on Android.</p>
+        <noscript><p>Open a recording directly · <a href="echoaura/handpan.mp4">Handpan</a> · <a href="echoaura/guitar.mp4">Guitar</a> · <a href="echoaura/piano.mp4">Piano</a></p></noscript>
+      </div>
+      <div class="visual">
+        <div class="screen">
+          <img width="720" height="1280" fetchpriority="high" src="echoaura/flower.webp" alt="A blue flower drawn over ripples of light in EchoAura">
+          <video id="Handpan" playsinline preload="none" aria-hidden="true" disablepictureinpicture src="echoaura/handpan.mp4"></video>
+          <video id="Guitar" playsinline preload="none" aria-hidden="true" disablepictureinpicture src="echoaura/guitar.mp4"></video>
+          <video id="Piano" playsinline preload="none" aria-hidden="true" disablepictureinpicture src="echoaura/piano.mp4"></video>
+        </div>
+      </div>
+    </section>
+    <div class="badges wrap">
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a3 3 0 0 1 4 0M12 19h.01M3 3l18 18"/></svg>Works offline</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m9 9 6 6m0-6-6 6"/></svg>No ads or tracking</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 11l3 3 5-5"/></svg>No INTERNET permission</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></svg>One-time purchase</span>
+    </div>
+    <section class="section wrap" id="modes" aria-labelledby="galleryTitle">
+      <p class="eyebrow">Inside EchoAura</p>
+      <h2 id="galleryTitle">Four ways to <em>see sound.</em></h2>
+      <p class="facts">Choose Handpan, Guitar, Drums, Piano or Violin. Adjust the touch volume, play a song from your phone or let the microphone pick up the room. Open a screenshot for the full view.</p>
+      <div class="gallery">
+        <figure>
+          <a class="shot" href="echoaura/plasma.webp" aria-label="View full Plasma screenshot">
+            <img src="echoaura/plasma.webp" alt="A moon and blue trails of light over a dark ocean" loading="lazy">
+            <span class="expand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 3h6v6m0-6-6 6M9 17H3v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption><h3>Plasma</h3><p>Draw across a shifting landscape of light.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="echoaura/living-sand.webp" aria-label="View full Living Sand screenshot">
+            <img src="echoaura/living-sand.webp" alt="A trail cut through a star of golden particles" loading="lazy">
+            <span class="expand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 3h6v6m0-6-6 6M9 17H3v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption><h3>Living Sand</h3><p>Trace a path through moving grains on compatible devices.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="echoaura/rings.webp" aria-label="View full Rings screenshot">
+            <img src="echoaura/rings.webp" alt="Ripples of blue and green light around a dark centre" loading="lazy">
+            <span class="expand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 3h6v6m0-6-6 6M9 17H3v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption><h3>Rings</h3><p>Send ripples out from each touch.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="shot wide" href="echoaura/listen.webp" aria-label="View full Listen screenshot">
+            <img src="echoaura/listen.webp" alt="Bands of colour responding to audio in landscape view" loading="lazy">
+            <span class="expand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 3h6v6m0-6-6 6M9 17H3v-6m0 6 6-6"/></svg></span>
+          </a>
+          <figcaption><h3>Listen</h3><p>Watch a local song or the sounds around you take shape.</p></figcaption>
+        </figure>
+      </div>
+      <p class="facts">Save a still as a PNG or record up to 15 seconds of motion and sound as an MP4. Sound is processed on your phone.</p>
+    </section>
+    <section class="end wrap" aria-label="EchoAura on Google Play">
+      <p><b>EchoAura: Sound to Art</b>Buy once on Android. No account or subscription required.<br>See Google Play for local pricing and device compatibility.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=art.echoaura&amp;referrer=utm_source%3Dpad_digital%26utm_medium%3Dreferral%26utm_campaign%3D122_demo_en"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17L20 12z"/></svg>Get it on Google Play</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="./">PAD Digital</a>
+    <div><a href="echoaura-privacy.html">Privacy</a><a href="echoaura-terms.html">Terms</a></div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewTitle">
+    <form method="dialog"><strong id="viewTitle"></strong><button type="submit">Close</button></form>
+    <img alt="" src="echoaura/flower.webp" id="fullImage">
+  </dialog>
+  <script>
+    const buttons = [...document.querySelectorAll('.track')];
+    const feedback = document.getElementById('feedback');
+    const idleMessage = feedback.textContent;
+    let active = null;
+    let tick = 0;
+
+    function reset() {
+      if (!active) return;
+      const {clip, button} = active;
+      active = null;
+      cancelAnimationFrame(tick);
+      clip.pause();
+      clip.classList.remove('playing');
+      button.classList.remove('active');
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', 'Play ' + clip.id + ' sample');
+      button.style.removeProperty('--played');
+      feedback.textContent = idleMessage;
+    }
+
+    function start(button, clip) {
+      const same = active?.clip === clip;
+      reset();
+      if (same) return;
+      const current = {clip, button};
+      active = current;
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute('aria-label', 'Stop ' + clip.id + ' sample');
+      feedback.textContent = clip.id + ' · Recorded in EchoAura on Android.';
+      if (clip.readyState) clip.currentTime = 0;
+      function progress() {
+        if (active !== current) return;
+        if (clip.duration) button.style.setProperty('--played', clip.currentTime / clip.duration);
+        tick = requestAnimationFrame(progress);
+      }
+      clip.play().then(() => {
+        if (active !== current) return;
+        clip.classList.add('playing');
+        progress();
+      }).catch(() => {
+        if (active !== current) return;
+        reset();
+        const link = document.createElement('a');
+        link.href = clip.src;
+        link.textContent = 'Open the ' + clip.id + ' recording';
+        feedback.replaceChildren(link);
+      });
+    }
+
+    for (const button of buttons) {
+      const clip = document.getElementById(button.dataset.instrument);
+      button.addEventListener('click', () => start(button, clip));
+      clip.addEventListener('ended', () => {
+        if (active?.clip === clip && clip.ended) reset();
+      });
+      clip.addEventListener('pause', () => {
+        if (active?.clip === clip && clip.paused) reset();
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) reset();
+    });
+    window.addEventListener('pagehide', reset);
+
+    const viewer = document.getElementById('viewer');
+    const fullImage = document.getElementById('fullImage');
+    if (typeof viewer.showModal === 'function') {
+      for (const link of document.querySelectorAll('.shot')) {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          reset();
+          fullImage.src = link.href;
+          fullImage.alt = link.querySelector('img').alt;
+          document.getElementById('viewTitle').textContent = link.parentElement.querySelector('h3').textContent;
+          viewer.showModal();
+        });
+      }
+    }
+  </script>
+</body>
+</html>
